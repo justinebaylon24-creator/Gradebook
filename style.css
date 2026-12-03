@@ -332,3 +332,66 @@ aside .brand{font-style:italic;font-weight:800;letter-spacing:.3px;background:li
 .chk.ts-row{grid-template-columns:20px minmax(0,1fr)}
 .ts-t{grid-column:2;justify-self:start}
 }
+/* password eye button */
+.pwb{position:relative;display:flex}
+.lgr .pwb input{padding-right:52px}
+.pwt{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;min-height:0;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer}
+.pwt:hover{background:rgba(31,123,255,.1);color:var(--pine)}
+.pwt[aria-pressed=true]{color:var(--pine)}
+.pwt:focus-visible{outline:2px solid var(--pine);outline-offset:1px}
+.pm{min-height:18px;margin:-4px 0 0;font-size:13.5px;font-weight:600}
+.pm.ok{color:var(--ok)}
+.pm.no{color:var(--warn)}
+/* hide the browser's built-in reveal icon so only our eye shows */
+input::-ms-reveal,input::-ms-clear{display:none}
+input[type=password]::-webkit-credentials-auto-fill-button{visibility:hidden;pointer-events:none;position:absolute;right:0}
+/* My classes folders */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.fld{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border:1px solid #d5dcec;border-radius:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}
+.fld:hover,.fld:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,40,100,.14)}
+.fld svg{width:46px;height:46px;color:#3b82f6;margin-bottom:6px}
+.fld b{font-size:1.05rem}.fld small{color:#5b6585}
+.crumb{display:flex;gap:8px;align-items:center;margin:14px 0}
+
+/* Notices: student folders */
+.nf{max-height:340px;overflow:auto;margin:8px 0}
+.nfd{border:1px solid #d5dcec;border-radius:12px;padding:8px 12px;margin-bottom:8px;background:#fff}
+.nfd summary{cursor:pointer;font-weight:600;display:flex;align-items:center;gap:8px}.nfd summary svg{color:#3b82f6}
+.nfs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+/* Ranking portrait cards */
+.rkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.rkc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:34px 14px 18px;background:#fff;border:1px solid #d5dcec;border-radius:16px;text-align:center;min-height:230px}
+.rkn{position:absolute;top:10px;left:12px;font-weight:700;color:#5b6585}
+.rka{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#3b82f6,#6d4aff);margin-bottom:6px}
+.rkc small{color:#5b6585}.rkg{margin-top:6px;font-size:1.15rem}
+.rkc.top1{border:2px solid #f5b301;background:#fffaf0}.rkc.top2{border:2px solid #9aa5b8}.rkc.top3{border:2px solid #c98a4b}
+.rkc.top1 .rkn{color:#c98f00}
+
+/* Section folder tile, section dropdown, printable ranking */
+.fld.add{border:2px dashed #b9c4e0;background:#f7f9ff;cursor:default}
+.fld.add:hover{transform:none;box-shadow:none}
+.fld.add input{width:100%;margin:6px 0}
+.sec-sel{margin-left:6px;padding:2px 6px;font-size:.85rem}
+.rksheet{display:none}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ aside,.noprint{display:none!important}
+ .shell{display:block!important}
+ body:has(.rksheet) main>*:not(.rksheet){display:none!important}
+ body:has(.rksheet) main{margin:0!important;padding:0!important;width:100%!important}
+ .rksheet{display:block!important}
+ .rksheet table{width:100%;border-collapse:collapse}
+ .rksheet th,.rksheet td{border:1px solid #999;padding:6px 8px;text-align:left}
+}
+.nbd{background:#f5b301;color:#1a1a1a;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700;margin-left:6px}
+.scl{width:100%;max-width:520px;border-collapse:collapse;margin-top:10px}
+.scl th,.scl td{padding:8px 12px;text-align:left;border-bottom:1px solid #e3e8f4}
+
+/* 4 grading periods, units, Excel-style grid */
+.un{text-align:center;font-weight:600}
+.why{display:block;color:#5b6585;margin-top:2px;font-size:.8rem}
+.sc-foot{flex-wrap:wrap;gap:4px 10px}
+.xltip{margin:0 0 12px;padding:10px 14px;border-left:4px solid #38bdf8;background:#eef6ff;border-radius:0 8px 8px 0;font-size:.92rem}
+.xl td:first-child,.xl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
+.tab{white-space:nowrap}
+.row.seg{flex-wrap:wrap}
